@@ -1722,15 +1722,19 @@ pub(crate) async fn interactive_tui_with_terminal(
     // The editor owns this callback, and the context owns the editor.
     let ctx_for_cb = Arc::downgrade(&ctx);
     let registry_for_cb = registry.clone();
+    //它是一个路由表：把「编辑框里的一行文本」判成 5 种情况之一，然后各自甩给对应的处理者。它自己不干活。
     editor.on_submit(Arc::new(move |text: &str| {
+        //破环 + 空输入 中断
         let Some(ctx_for_cb) = ctx_for_cb.upgrade() else {
             return;
         };
         let text = text.trim();
+        //文本和图片都空，中断
         if text.is_empty() && ctx_for_cb.state.pending_images.lock().unwrap().is_empty() {
             return;
         }
 
+        //斜杠命令但是被 dispatch_slash 处理了，中断。如果不认识往下走
         if text.starts_with('/') && dispatch_slash(text, &ctx_for_cb, &registry_for_cb) {
             return;
         }
@@ -1739,6 +1743,7 @@ pub(crate) async fn interactive_tui_with_terminal(
         // recorded in the session context; `!!command` is excluded from it.
         // Handled before the agent prompt path so it never reaches the model.
         // Mirrors `interactive-mode.ts:3225`.
+        //一个方便用户用的渠道，用户可以用固定语法穿透对话框，视为和直接终端一样输入命令。平时用不到。
         if let Some((command, exclude_from_context)) = parse_user_bash(text) {
             if ctx_for_cb.state.user_bash_running() {
                 add_error_message(
@@ -2111,6 +2116,7 @@ pub(crate) async fn interactive_tui_with_terminal(
                     None
                 }
                 .unwrap_or(std::time::Duration::from_millis(50));
+                //这位置似乎是某种监听
                 match terminal_for_key.read(idle) {
                     Ok(Some(TerminalInput::Event(event))) => {
                         if !matches!(

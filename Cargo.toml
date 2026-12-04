@@ -15,7 +15,7 @@ members = [
     "examples/minimal",
     "examples/tools",
     "examples/tui",
-    "examples/plugin-stub",
+    "examples/plugin-stub", "examples/my-examples",
 ]
 default-members = [
     "crates/rpi-agent",

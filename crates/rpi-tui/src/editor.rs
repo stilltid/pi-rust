@@ -1654,6 +1654,7 @@ impl Editor {
             // Editing
             (KeyModifiers::NONE, KeyCode::Backspace) => self.backspace(),
             (KeyModifiers::NONE, KeyCode::Delete) => self.delete(),
+            //这里才是回车按下的部分
             (KeyModifiers::NONE, KeyCode::Enter)
             | (KeyModifiers::NONE, KeyCode::Char('\n'))
             | (KeyModifiers::NONE, KeyCode::Char('\r')) => {

@@ -1,0 +1,14 @@
+[package]
+name = "my-examples"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+version.workspace = true
+authors.workspace = true
+
+[dependencies]
+rpi-agent = { workspace = true }
+rpi-ai = { workspace = true }
+tokio = { workspace = true }
