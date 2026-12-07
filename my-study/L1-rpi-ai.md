@@ -1,5 +1,5 @@
 ## L1. rpi-ai 多厂商 LLM 层
-#### 核心特征
+#### 核心trait：Provider
 ``` rust
 #[async_trait::async_trait]        // ← async fn 会被装箱成 Pin<Box<dyn Future>>
 pub trait Provider: Send + Sync {  // ← Send+Sync：要能 Arc 共享、跨线程调
